@@ -98,3 +98,20 @@ def test_cannot_return_twice(client, seeded):
     second = client.post(f"/api/loans/{loan['id']}/return")
     assert second.status_code == 409
     assert second.json()["code"] == "loan_already_returned"
+
+
+# ---------- CR-1 ----------
+
+def test_v1_payload_still_works_and_joins_existing_member(client, seeded):
+    gid = game_id(client, "ASM-0007")
+    response = client.post(f"/api/games/{gid}/loans", json={"borrower_name": " ALEX "})
+    assert response.status_code == 201
+    body = response.json()
+    assert body["borrower_name"] == "ALEX"
+    assert body["member"]["name"] == "alex"
+
+
+def test_lend_without_name_or_member_is_refused(client, seeded):
+    response = client.post(f"/api/games/{game_id(client, 'ASM-0001')}/loans", json={})
+    assert response.status_code == 422
+    assert response.json()["errors"][0]["field"] == "borrower_name"
