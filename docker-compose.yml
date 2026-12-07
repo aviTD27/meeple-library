@@ -16,6 +16,8 @@ services:
     build: ./backend
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-meeple}:${POSTGRES_PASSWORD:-meeple}@db:5432/${POSTGRES_DB:-meeple}
+    volumes:
+      - ./seed:/app/seed:ro
     ports:
       - "8000:8000"
     depends_on:
