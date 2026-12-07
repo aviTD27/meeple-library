@@ -10,6 +10,7 @@ from app.db import SessionLocal
 from app.importer.parser import game_payload, loan_payload, read_records
 from app.models import Game, Loan
 from app.schemas import GameCreate, LoanImport
+from app.services.members import get_or_create
 
 
 def describe(exc: Exception) -> str:
@@ -111,8 +112,10 @@ def run(path: str) -> None:
                     continue
             try:
                 with db.begin_nested():
+                    member = get_or_create(db, data.borrower_name)
                     db.add(Loan(
                         game_id=game.id,
+                        member_id=member.id,
                         borrower_name=data.borrower_name,
                         borrowed_at=data.borrowed_at,
                         due_at=data.due_at,

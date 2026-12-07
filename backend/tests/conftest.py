@@ -38,7 +38,7 @@ def database():
 @pytest.fixture(autouse=True)
 def clean_tables(database):
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE loan, game RESTART IDENTITY CASCADE"))
+        conn.execute(text("TRUNCATE loan, member, game RESTART IDENTITY CASCADE"))
     yield
 
 
