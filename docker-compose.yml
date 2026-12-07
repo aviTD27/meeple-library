@@ -2,20 +2,20 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: meeple
-      POSTGRES_PASSWORD: meeple
-      POSTGRES_DB: meeple
+      POSTGRES_USER: ${POSTGRES_USER:-meeple}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-meeple}
+      POSTGRES_DB: ${POSTGRES_DB:-meeple}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U meeple -d meeple"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 2s
       retries: 20
 
   backend:
     build: ./backend
     environment:
-      DATABASE_URL: postgresql+psycopg://meeple:meeple@db:5432/meeple
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-meeple}:${POSTGRES_PASSWORD:-meeple}@db:5432/${POSTGRES_DB:-meeple}
     ports:
       - "8000:8000"
     depends_on:
