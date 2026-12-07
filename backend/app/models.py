@@ -26,14 +26,26 @@ class Game(Base):
     loans: Mapped[list["Loan"]] = relationship(back_populates="game")
 
 
+class Member(Base):
+    __tablename__ = "member"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    loans: Mapped[list["Loan"]] = relationship(back_populates="member")
+
+
 class Loan(Base):
     __tablename__ = "loan"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     game_id: Mapped[int] = mapped_column(ForeignKey("game.id", ondelete="RESTRICT"))
+    member_id: Mapped[int] = mapped_column(ForeignKey("member.id", ondelete="RESTRICT"))
     borrower_name: Mapped[str] = mapped_column(String(80))
     borrowed_at: Mapped[date] = mapped_column(Date)
     due_at: Mapped[date] = mapped_column(Date)
     returned_at: Mapped[date | None] = mapped_column(Date)
 
     game: Mapped[Game] = relationship(back_populates="loans")
+    member: Mapped[Member] = relationship(back_populates="loans")

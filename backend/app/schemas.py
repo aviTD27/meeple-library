@@ -117,13 +117,20 @@ class LoanImport(BaseModel):
 
 
 class LoanCreate(BaseModel):
-    borrower_name: str = Field(min_length=1, max_length=80)
+    borrower_name: str | None = Field(default=None, min_length=1, max_length=80)
+    member_id: int | None = None
     due_at: date | None = None
 
     @field_validator("borrower_name", mode="before")
     @classmethod
     def trim(cls, value):
         return _strip(value)
+
+class MemberOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
 
 
 class LoanOut(BaseModel):
@@ -135,6 +142,7 @@ class LoanOut(BaseModel):
     borrowed_at: date
     due_at: date
     returned_at: date | None
+    member: MemberOut
 
     @computed_field
     @property
