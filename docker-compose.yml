@@ -16,6 +16,8 @@ services:
     build: ./backend
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-meeple}:${POSTGRES_PASSWORD:-meeple}@db:5432/${POSTGRES_DB:-meeple}
+      TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-meeple}:${POSTGRES_PASSWORD:-meeple}@db:5432/meeple_test
+      TZ: Europe/Paris
     volumes:
       - ./seed:/app/seed:ro
     ports:
