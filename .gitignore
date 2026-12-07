@@ -12,3 +12,6 @@ dist/
 .vscode/
 .idea/
 .env
+
+# Editor extension runtime files (not part of the project)
+.github/modernize/
